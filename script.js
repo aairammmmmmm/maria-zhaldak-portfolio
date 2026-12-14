@@ -167,6 +167,33 @@ const FEED = [
     ]
   },
   {
+    id: "animation",
+    label: "Animation",
+    intro: "Two looks: a classic cartoon and semi-realistic animation.",
+    menu: [["p-anim-cartoon", "Cartoon style"], ["p-anim-semi", "Semi-realism"]],
+    items: [
+      {
+        kind: "reel", id: "anim-cartoon",
+        tag: "Cartoon style · 3D animation",
+        title: "Cartoon Short",
+        desc: "A 3D cartoon short in a classic animated-feature look: a dark-haired heroine, a stolen treasure chest and a chase through the castle.",
+        video: W + "cartoon_short.mp4", poster: W + "cartoon_short_poster.jpg", ratio: "16/9"
+      },
+      {
+        kind: "row", id: "anim-semi",
+        tag: "Semi-realism · Short story",
+        title: "Sunset Beach",
+        desc: "One short story in four connected shots: an angry text at sunset, a TikTok with nunchaku, a bag of chips and a vintage car that drifts in to take her away.",
+        media: [
+          { type: "video", src: W + "semi_beach_1.mp4", poster: W + "semi_beach_1_poster.jpg", ratio: "16/9", label: "01 · The text" },
+          { type: "video", src: W + "semi_beach_2.mp4", poster: W + "semi_beach_2_poster.jpg", ratio: "16/9", label: "02 · The TikTok" },
+          { type: "video", src: W + "semi_beach_3.mp4", poster: W + "semi_beach_3_poster.jpg", ratio: "16/9", label: "03 · Chips & the car" },
+          { type: "video", src: W + "semi_beach_4.mp4", poster: W + "semi_beach_4_poster.jpg", ratio: "16/9", label: "04 · The ride" }
+        ]
+      }
+    ]
+  },
+  {
     id: "images",
     label: "Images",
     items: [
@@ -570,6 +597,7 @@ document.getElementById("feed").innerHTML = FEED.map(sec => `
         <h2 class="feed-section-title">${sec.label}</h2>
         ${sec.intro ? `<p class="feed-section-intro">${sec.intro}</p>` : ""}
       </div>
+      ${sec.menu ? `<nav class="sub-menu" aria-label="${esc(sec.label)}">${sec.menu.map(([id, label]) => `<a href="#${id}">${label}</a>`).join("")}</nav>` : ""}
     </div>
     ${sec.items.map(itemHTML).join("")}
   </section>`).join("");

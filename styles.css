@@ -1396,3 +1396,39 @@ footer{
 }
 .vid-watch svg{ width:12px; height:12px; margin-top:-2px; }
 .vid:hover .vid-watch{ background:rgba(79,85,59,0.9); }
+
+/* ---------- animation: small menu + 2x2 grid of clips ---------- */
+
+.sub-menu{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:-14px 0 30px;
+}
+.sub-menu a{
+  font-family:var(--sans);
+  font-weight:700;
+  font-size:14px;
+  text-decoration:none;
+  color:#fff;
+  background:var(--accent);
+  border-radius:999px;
+  padding:9px 16px 7px;
+  transition:background .25s ease;
+}
+.sub-menu a:hover{ background:var(--accent-deep); }
+
+.media-row.cols-4{ --n:2; gap:22px 14px; }
+@media (max-width:760px){
+  .media-row.cols-4{
+    grid-template-columns:none !important;
+    grid-auto-flow:column;
+    grid-auto-columns:86%;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    padding-bottom:8px;
+    margin-right:calc(-1 * clamp(20px, 5vw, 56px));
+    padding-right:clamp(20px, 5vw, 56px);
+  }
+  .media-row.cols-4 .media-cell{ scroll-snap-align:start; }
+}
