@@ -270,14 +270,39 @@ const FEED = [
   },
   {
     id: "archive",
-    label: "Archive 2023–2024",
+    label: "Archive 2023–2025",
     intro: "Earlier projects. The loops are short previews — open any film to watch it in full with sound.",
     items: [
+      {
+        kind: "highlight", id: "highlight",
+        eyebrow: "Biggest project",
+        title: "Launch films for UAE developers",
+        lead: "Together with the team, I made AI video presentations for major real estate launches in the UAE, back when AI video was just starting out. The films were shown on stage at the launch events, in front of the guests.",
+        projects: [
+          {
+            id: "dwtn",
+            tag: "Deyaar · Dubai",
+            title: "DWTN Residences",
+            desc: "The launch film for DWTN Residences by Deyaar, a 110+ storey tower in the heart of Dubai, with views of the Burj Khalifa. Shown on stage at the launch event.",
+            film: { src: W + "dwtn_film_preview.mp4", full: W + "dwtn_film.mp4", poster: W + "dwtn_poster.jpg" },
+            event: { src: W + "dwtn_event.mp4", poster: W + "dwtn_event_poster.jpg", label: "On stage at the DWTN Residences launch" },
+            link: { href: "https://www.instagram.com/share/EN4EWSBeJ", label: "See the post on Instagram" }
+          },
+          {
+            id: "seamont",
+            tag: "Autograph Collection Residences · Abu Dhabi",
+            title: "Seamont",
+            desc: "The launch film for Seamont Autograph Collection Residences on Al Reem Island: waterfront towers, sea views and everyday life inside.",
+            film: { src: W + "seamont_film_preview.mp4", full: W + "seamont_film.mp4", poster: W + "seamont_poster.jpg" },
+            event: { src: W + "seamont_event.mp4", poster: W + "seamont_event_poster.jpg", label: "On stage at the Seamont launch" }
+          }
+        ]
+      },
       {
         kind: "archive", id: "archive-films",
         title: "Films",
         videos: [
-          ["arch_dubai_tower", "Architecture film · Dubai", "Dubai Residential Tower", "An AI-generated film for a residential tower in Dubai — skyline, facade, rooftop pool and interiors."],
+          ["laporovichi", "Real estate film · Minsk", "Laporovichi", "A residential community among pine trees by the water near Minsk: architecture, interiors and calm everyday moments."],
           ["marjan_island", "Real estate film · Ras Al Khaimah", "Al Marjan Island", "Branded residences and hotel on Al Marjan Island — masterplan, sea and lifestyle shots."],
           ["paradise_residences", "Real estate film", "Paradise Residences", "Interiors and amenities of a residential project — materials, light and calm everyday moments."],
           ["saudi_stadium", "Architecture film", "Saudi Stadium", "A stadium concept seen from the city, the concourse and the air, with fans arriving at night."],
@@ -386,6 +411,8 @@ const COLLECTIONS = {
 const ICON_SOUND_OFF = '<svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m17 9 4 6M21 9l-4 6"/></svg>';
 const ICON_SOUND_ON = '<svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const ICON_EXPAND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
+const ICON_STAR = '<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" fill="currentColor"/></svg>';
+const ICON_OUT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>';
 const ICON_PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
 const ICON_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
@@ -543,6 +570,36 @@ function itemHTML(it){
           <div class="wrap split">
             ${headHTML(it)}
             <div class="split-media"><img src="${it.image}" alt="${esc(it.title)}" loading="lazy" class="zoomable"></div>
+          </div>
+        </article>`;
+
+    case "highlight":
+      return `
+        <article class="project highlight" id="p-${it.id}">
+          <div class="hl-band">
+            <div class="wrap">
+              <header class="hl-head">
+                <span class="hl-eyebrow">${ICON_STAR} ${it.eyebrow}</span>
+                <h3 class="hl-title">${it.title}</h3>
+                <p class="hl-lead">${it.lead}</p>
+              </header>
+              ${it.projects.map(p => `
+                <div class="hl-project" id="p-${p.id}">
+                  <div class="hl-info">
+                    <span class="project-tag">${p.tag}</span>
+                    <h4 class="hl-name">${p.title}</h4>
+                    <p class="hl-desc">${p.desc}</p>
+                    ${p.link ? `<a class="hl-link" href="${p.link.href}" target="_blank" rel="noopener">${p.link.label} ${ICON_OUT}</a>` : ""}
+                  </div>
+                  <div class="hl-media">
+                    <div class="hl-film">${vidHTML({ src: p.film.src, full: p.film.full, poster: p.film.poster, ratio: "16/9" }, p.title)}</div>
+                    <figure class="hl-event">
+                      ${vidHTML({ src: p.event.src, poster: p.event.poster, ratio: "9/16" }, p.event.label)}
+                      <figcaption><span class="hl-dot"></span>${p.event.label}</figcaption>
+                    </figure>
+                  </div>
+                </div>`).join("")}
+            </div>
           </div>
         </article>`;
 
