@@ -194,6 +194,51 @@ const FEED = [
     ]
   },
   {
+    id: "strategy",
+    label: "Strategy &amp; Campaign",
+    intro: "From competitor research to finished ads.",
+    items: [
+      {
+        kind: "strategy", id: "directmax",
+        tag: "Ad campaign",
+        title: "DirectMax",
+        desc: "An ad campaign for an online men's care product by DirectMeds. I analysed the competitors, found the angle they leave in small print, wrote the concept and made all the creatives: three videos and three statics.",
+        facts: ["Competitor analysis", "Strategy", "Concept and copy", "3 videos", "3 statics"],
+        steps: [
+          { name: "Competitor analysis", text: "I went through the ads of Ro, Hims, BlueChew and Rugiet in Meta Ad Library, plus the ads DirectMax was already running.",
+            points: ["Almost everyone sells speed and hours of effect", "Loud, bright visuals and obvious hints", "Real convenience is hidden in small print"] },
+          { name: "Strategy", text: "I took what the others leave in small print and made it the main message.",
+            points: ["Evaluation online, no waiting room", "Discreet delivery", "Calm, premium look instead of shouting"] },
+          { name: "Concept", text: "Every creative carries one idea, so a test shows which message works best.",
+            points: ["Product, status, convenience, privacy", "Humour and everyday life, no pressure", "One system: type, pack colours, 3D packshot"] }
+        ],
+        videosTitle: "Videos",
+        videos: [
+          { n: 1, label: "The discreet box", text: "Privacy, told with humour: a box that keeps the secret." },
+          { n: 2, label: "1965 to today", text: "Then and now: a waiting room against a phone at home." },
+          { n: 3, label: "Your dress code", text: "Convenience: sofa, coffee line, halftime, parking lot." }
+        ],
+        staticsTitle: "Statics",
+        statics: [
+          { n: 1, label: "Meet the product", text: "What it is and how it works, in three facts." },
+          { n: 2, label: "The mood", text: "Not the problem, but the man it is made for." },
+          { n: 3, label: "The old way, the modern way", text: "Time saved, shown in one frame." }
+        ]
+      },
+      {
+        kind: "frames", id: "indrive",
+        tag: "Photoreal campaign",
+        title: "inDrive",
+        desc: "A photoreal image series made from a written brief. I came up with the character and his look, then built the angles around one simple story: he orders a ride, meets the driver and gets in.",
+        facts: ["Character design", "Camera angles", "One character in every frame", "6 frames"],
+        images: [
+          { n: 2, alt: "Meeting the driver" }, { n: 1, alt: "Ordering the ride" }, { n: 3, alt: "Waiting for the car" },
+          { n: 6, alt: "Waiting, low angle" }, { n: 4, alt: "Showing the app" }, { n: 5, alt: "Getting in" }
+        ]
+      }
+    ]
+  },
+  {
     id: "images",
     label: "Images",
     items: [
@@ -209,7 +254,7 @@ const FEED = [
         kind: "sketch", id: "sketch",
         tag: "Process",
         title: "Sketch to Image",
-        desc: "Drag the divider to move between the pencil sketch and the finished image. Below is a test task: the same sketch taken into many styles, keeping the pose and proportions.",
+        desc: "Drag the divider to move between the pencil sketch and the finished image. Below, the same sketch is taken into many styles, keeping the pose and proportions.",
         wide: { before: W + "sketch_before.jpg", after: W + "sketch_after.jpg", ratio: "1400/593" },
         sets: [
           {
@@ -317,9 +362,9 @@ const FEED = [
         ],
         imagesTitle: "Images",
         images: [
-          "arc_city_1", "arc_city_2", "arc_drift_1", "arc_drift_2", "arc_fjord", "arc_sun",
+          "arc_city_1", "arc_city_2", "arc_drift_1", "arc_fjord", "arc_sun",
           "arc_lizard_guitar", "arc_lizard_desert", "arc_bison_mascot", "arc_skull_1", "arc_skull_2",
-          "arc_blocks_1", "arc_blocks_2"
+          "arc_blocks_2"
         ]
       }
     ]
@@ -570,6 +615,43 @@ function itemHTML(it){
           <div class="wrap split">
             ${headHTML(it)}
             <div class="split-media"><img src="${it.image}" alt="${esc(it.title)}" loading="lazy" class="zoomable"></div>
+          </div>
+        </article>`;
+
+    case "strategy":
+      return `
+        <article class="project strategy" id="p-${it.id}">
+          <div class="wrap">
+            ${headHTML(it)}
+            <ul class="st-facts">${it.facts.map(f => `<li>${f}</li>`).join("")}</ul>
+            <div class="st-steps">
+              ${it.steps.map(x => `
+                <div class="st-step">
+                  <h4>${x.name}</h4>
+                  <p>${x.text}</p>
+                  <ul>${x.points.map(p => `<li>${p}</li>`).join("")}</ul>
+                </div>`).join("")}
+            </div>
+            <h4 class="st-sub">${it.videosTitle}</h4>
+            <div class="media-row cols-3 st-row">
+              ${it.videos.map(v => `<div class="media-cell">${vidHTML({ src: W + "dm_video_" + v.n + ".mp4", poster: W + "dm_video_" + v.n + "_poster.jpg", ratio: "9/16" }, v.label)}<span class="media-label">${v.label}</span><p class="st-cap">${v.text}</p></div>`).join("")}
+            </div>
+            <h4 class="st-sub">${it.staticsTitle}</h4>
+            <div class="media-row cols-3 st-row">
+              ${it.statics.map(v => `<div class="media-cell">${imgHTML({ src: W + "dm_static_" + v.n + ".jpg", ratio: "4/5" }, v.label)}<span class="media-label">${v.label}</span><p class="st-cap">${v.text}</p></div>`).join("")}
+            </div>
+          </div>
+        </article>`;
+
+    case "frames":
+      return `
+        <article class="project" id="p-${it.id}">
+          <div class="wrap">
+            ${headHTML(it)}
+            <ul class="st-facts">${it.facts.map(f => `<li>${f}</li>`).join("")}</ul>
+            <div class="frames">
+              ${it.images.map(x => `<img src="${W}indrive_${x.n}.jpg" alt="${esc(it.title + ": " + x.alt)}" loading="lazy" class="zoomable">`).join("")}
+            </div>
           </div>
         </article>`;
 
